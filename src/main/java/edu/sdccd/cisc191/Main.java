@@ -23,19 +23,19 @@ public class Main {
         for(Student s : studentList){
             System.out.println(s);
         }
-        // TODO demonstrate filtering
+        // Filtering demonstration
         System.out.println("\nFiltered List (Students with GPA higher or equal to 3.5)");
 
-        List<Student> filteredList = new ArrayList<>(studentList);
-        filteredList =
-                StudentAnalyzer.filter(filteredList, s -> s.getGpa() >= 3.5);
+        List<Student> filteredList =
+                StudentAnalyzer.filter(studentList, s -> s.getGpa() >= 3.5);
 
         for (Student s : filteredList) System.out.println(s);
 
-        // TODO demonstrate sorting
+        // Sorting demonstration
         System.out.println(("\nSorted List (By GPA descending and name Ascending)"));
 
         List<Student> sortedList = new ArrayList<>(studentList);
+
         Comparator<Student> comparatorS =
                 Comparator.comparingDouble(Student::getGpa).reversed()
                 .thenComparing(Student::getName);
@@ -44,8 +44,7 @@ public class Main {
 
         for(Student s: sortedList) System.out.println(s);
 
-        // TODO print average GPA
-
+        // Print average GPA
         System.out.println("\nAverage Gpa:");
         System.out.println(StudentAnalyzer.averageGpa(studentList));
     }

@@ -2,7 +2,7 @@ package edu.sdccd.cisc191;
 
 import java.util.*;
 
-public abstract class StudentAnalyzer implements StudentFilter {
+public class StudentAnalyzer {
 
     static List<Student> filter(List<Student> list, StudentFilter f) {
         List<Student> filterList = new ArrayList<>();
@@ -19,6 +19,9 @@ public abstract class StudentAnalyzer implements StudentFilter {
     }
 
     static double averageGpa(List<Student> list) {
+
+        if (list.isEmpty()) return 0.0; //Ensures that we don't divide by 0
+
         double sumOfGpa = 0;
         for (Student s : list) {
             sumOfGpa += s.getGpa();
