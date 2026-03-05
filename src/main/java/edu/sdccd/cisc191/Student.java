@@ -8,8 +8,17 @@ public class Student {
 
     Student(String name, double gpa, int id){
 
-        if( name == null || name.isBlank() || 0 > gpa || gpa > 4 || id < 0) {
-            throw new IllegalArgumentException("Student parameters not valid");
+        // Providing individual errors for each argument helps with debugging.
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Student name cannot be null or blank.");
+        }
+
+        if (gpa < 0.0 || gpa > 4.0) {
+            throw new IllegalArgumentException("Student GPA must be in range 0.0-4.0");
+        }
+
+        if (id < 0) {
+            throw new IllegalArgumentException("Student ID must not be a negative number.");
         }
 
         this.name = name;
